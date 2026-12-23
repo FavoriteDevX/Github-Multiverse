@@ -1251,6 +1251,48 @@
     }
   };
 
+  // Real photographs and screenshots of the exhibits (Wikimedia Commons, free
+  // licenses), listed with their author and license in assets/museum/credits.json.
+  // They load the first time someone goes underground. An exhibit without a
+  // free photo keeps its drawing and says so on the label.
+  const photoLabels = []; // { kind, data } of every lectern, to add the credit
+  let photosRequested = false;
+  function loadPhotos() {
+    if (photosRequested) return;
+    photosRequested = true;
+    fetch('assets/museum/credits.json').then((response) => (response.ok ? response.json() : {})).then((credits) => {
+      photoLabels.forEach(({ kind, data }) => {
+        const credit = credits[kind];
+        data.info += credit ? ` — Photo: ${credit.author}, ${credit.license}, Wikimedia Commons (${credit.title}).` : ' — Illustration drawn for this exhibit: no freely licensed photo of it is available.';
+      });
+      Object.entries(credits).forEach(([kind, credit]) => {
+        const image = new Image();
+        image.onload = () => {
+          const texture = artifactTexture(kind);
+          const canvas = texture.image;
+          canvas.width = 800;
+          canvas.height = 600;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#0e0d0c';
+          ctx.fillRect(0, 0, 800, 600);
+          // The whole picture is shown (nothing cropped), matted like a print
+          const scale = Math.min(772 / image.width, 536 / image.height);
+          const w = image.width * scale;
+          const h = image.height * scale;
+          ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(image, (800 - w) / 2, 14 + (536 - h) / 2, w, h);
+          ctx.fillStyle = '#c9c2b4';
+          ctx.font = '17px Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`${credit.author} · ${credit.license} · Wikimedia Commons`, 400, 583, 770);
+          texture.dispose(); // the canvas changed size
+          texture.needsUpdate = true;
+        };
+        image.src = `assets/museum/${credit.file}`;
+      });
+    }).catch(() => {});
+  }
+
   function artifactTexture(kind) {
     return canvasTexture(`artifact|${kind}`, 512, 384, (ctx, w, h) => {
       if (ARTIFACT_DRAWINGS[kind]) ARTIFACT_DRAWINGS[kind](ctx, w, h);
@@ -1378,6 +1420,7 @@
     const anchor = new THREE.Object3D();
     anchor.position.set(0, floor + 1, 1.3);
     anchor.userData = { label: `${year === 2026 ? 'Today' : year} · ${title}`, info };
+    photoLabels.push({ kind, data: anchor.userData });
     unique.add(PropKit.kit.interactive(anchor, 'inspect', title));
     group.add(unique);
   }
@@ -1401,6 +1444,7 @@
 
   // Merge static parts by material; light cones never cast shadows or block
   function finishHall(group, decor, beams) {
+    PropKit.kit.animate(group, () => { if (!photosRequested && typeof camera !== 'undefined' && camera.position.y < -20) loadPhotos(); });
     group.add(PropKit.kit.mergeByMaterial(decor));
     const mergedBeams = PropKit.kit.mergeByMaterial(beams);
     mergedBeams.traverse((node) => { if (node.isMesh) { node.castShadow = false; node.receiveShadow = false; node.raycast = () => {}; node.renderOrder = 2; } });

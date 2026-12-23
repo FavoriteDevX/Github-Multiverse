@@ -289,6 +289,9 @@ const TreeLOD = (() => {
     return farMaterials[variant];
   }
   function prepare() {
+    // Districts were just placed: without this the trees inside them would be
+    // regrouped around the center of the city instead of where they grow
+    scene.updateMatrixWorld(true);
     const sources = [];
     // Trees anywhere, plus the big static instanced sets of the city (houses,
     // lamps, fences...) that sit right in the scene; never anything animated

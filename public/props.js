@@ -2164,6 +2164,15 @@ vec3 grainPerturb( vec3 surfPos, vec3 surfNorm, vec2 dHdxy, float faceDir ) {
       } else if (/^floor$/.test(type) && new THREE.Color(color).getHSL({}).l < 0.2) {
         floorMaterial = new THREE.MeshStandardMaterial({ map: repeated(gridTexture(color, shade(color, 0.12), 4), w / 4, d / 4), roughness: 0.8 });
       }
+      // Lawns: wide green floors are real grass, not a flat green slab. A plain
+      // box: the rounded one stretches the middle third of the texture
+      const tone = new THREE.Color(color).getHSL({});
+      if (w * d > 900 && tone.h > 0.17 && tone.h < 0.42 && tone.s > 0.15 && !floorMaterial.map) {
+        const lawn = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({ map: repeated(grassTexture('#5b8c39'), w / 9, d / 9), roughness: 1 }));
+        lawn.receiveShadow = true;
+        group.add(lawn);
+        return;
+      }
       group.add(box(w, h, d, floorMaterial));
     },
 

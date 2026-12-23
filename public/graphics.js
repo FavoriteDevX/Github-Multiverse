@@ -107,6 +107,8 @@ vec3 mvDecode( vec3 c ) { return mix( pow( max( c, vec3( 0.0 ) ), vec3( 2.2 ) ),
       const u = skyMaterial.uniforms;
       linear(u.top.value, top);
       linear(u.bottom.value, bottom);
+      // Moonlight reads as cold gray, not as neon blue
+      [u.top.value, u.bottom.value].forEach((color) => { const gray = (color.r + color.g + color.b) / 3; color.lerp(new THREE.Color(gray * 0.9, gray, gray * 1.18), night * 0.72); });
       u.ground.value.copy(u.bottom.value).lerp(u.top.value, 0.3).multiply(new THREE.Color(0.34, 0.33, 0.27));
       u.sunDirection.value.copy(direction);
       linear(u.sunColor.value, sunColor).multiplyScalar(light * 1.6);
