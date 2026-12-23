@@ -1095,7 +1095,7 @@ vec3 grainPerturb( vec3 surfPos, vec3 surfNorm, vec2 dHdxy, float faceDir ) {
         const n = (1 + (s.coarse[i] - 0.5) * mottle * 2 + (s.fine[i] - 0.5) * speckle * 2) * t;
         const j = s.joint[i];
         const gn = 1 + (s.fine[i] - 0.5) * groutSpeckle;
-        const lit = 1 - s.occl[i];
+        const lit = 1 - s.occl[i] * 0.55; // the normal map and the shadows do the rest
         const hs = (s.hue[i] - 0.5) * hueShift * 2;
         let r = (b.r * n * (1 + hs) * (1 - j) + g.r * gn * j) * lit;
         let gg = (b.g * n * (1 - j) + g.g * gn * j) * lit;

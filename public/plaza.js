@@ -1252,7 +1252,7 @@
         tubeCaustics.offset.set(time * 0.02, -time * 0.05);
         // Follow the day/night cycle softly (the pool is lit by the sky above)
         if (!hemisphere && typeof scene !== 'undefined') scene.traverse((node) => { if (node.isHemisphereLight) hemisphere = node; });
-        const day = hemisphere ? Math.min(1, Math.max(0, (hemisphere.intensity - 0.15) / 0.5)) : 1;
+        const day = hemisphere && hemisphere.parent && hemisphere.parent.userData.daylight !== undefined ? Math.min(1, hemisphere.parent.userData.daylight) : 1;
         const shimmer = 1 + Math.sin(time * 1.7) * 0.04 + Math.sin(time * 2.9) * 0.03;
         poolLight.intensity = (0.6 + day * 0.45) * shimmer;
         poolLight.color.setRGB(0.82 + day * 0.05, 0.92 + day * 0.04, 1);

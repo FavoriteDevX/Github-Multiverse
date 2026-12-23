@@ -242,13 +242,7 @@
       sand.map.repeat.set(4, 4);
       group.add(cylinder(radius * 0.82, radius * 0.86, 0.6, sand, 0, 0, 0, 64));
       // Sea around the island with moving waves
-      const waveMap = PropKit.kit.canvasTexture('seaWaves', 256, 256, (ctx, cw, ch) => {
-        ctx.fillStyle = '#2bb3d6'; ctx.fillRect(0, 0, cw, ch);
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)'; ctx.lineWidth = 3;
-        for (let y = 0; y < ch; y += 24) { ctx.beginPath(); for (let x = 0; x <= cw; x += 8) { const yy = y + Math.sin(x / 20) * 4; x ? ctx.lineTo(x, yy) : ctx.moveTo(x, yy); } ctx.stroke(); }
-      });
-      const sea = repeated(waveMap, 6, 6);
-      const water = mesh(new THREE.RingGeometry(radius * 0.8, radius * 1.15, 64), new THREE.MeshStandardMaterial({ map: sea, transparent: true, opacity: 0.92, roughness: 0.1, metalness: 0.2 }), 0, -0.05, 0);
+      const water = mesh(new THREE.RingGeometry(radius * 0.8, radius * 1.15, 64), Graphics.water('#17677c'), 0, -0.05, 0);
       water.rotation.x = -Math.PI / 2;
       water.receiveShadow = true;
       group.add(water);
@@ -335,7 +329,6 @@
         group.add(mesh(new THREE.ConeGeometry(1.6, 0.7, 10), material(i % 2 ? '#ff8787' : '#ffffff'), x + 1.2, 3.3, z));
       });
       animate(group, (time) => {
-        sea.offset.set(time * 0.02, time * 0.03);
         torches.forEach((flame, i) => { flame.scale.set(1, 0.8 + Math.sin(time * 11 + i) * 0.2, 1); });
         surface.material.emissiveIntensity = 1 + Math.sin(time * 2) * 0.3;
       });

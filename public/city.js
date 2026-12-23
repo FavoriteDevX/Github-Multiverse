@@ -38,6 +38,7 @@ const City = (() => {
   let streetLampHeads;
   let nightWindowMaterials = [];
   let lampHalos = null;
+  let lampPools = null; // the light each street lamp throws on the ground at night
   let grassMaterialForLawns = null;
   const glowStones = [];
 
@@ -286,7 +287,7 @@ const City = (() => {
     normalMap.wrapS = normalMap.wrapT = THREE.RepeatWrapping;
     normalMap.repeat.set(1 / 14, 1 / 14);
     const onTop = { polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -6 };
-    const water = new THREE.MeshStandardMaterial({ color: '#1c7fb5', roughness: 0.06, metalness: 0.25, transparent: true, opacity: 0.88, normalMap, normalScale: new THREE.Vector2(0.7, 0.7), ...onTop });
+    const water = Graphics.water('#0d4258', { ...onTop });
     const shallowNormals = PropKit.kit.waterNormals().clone();
     shallowNormals.needsUpdate = true;
     shallowNormals.repeat.set(1 / 9, 1 / 9);
@@ -826,9 +827,25 @@ const City = (() => {
     });
     banners.raycast = () => {};
     // Soft halo around each lamp that only shows at night
-    lampHalos = new THREE.InstancedMesh(new THREE.SphereGeometry(1.1, 12, 10), new THREE.MeshBasicMaterial({ color: '#ffd27a', transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }), lampPositions.length);
-    lampPositions.forEach(([x, z], index) => { matrix.makeTranslation(x, GROUND_LEVEL + 5.1, z); lampHalos.setMatrixAt(index, matrix); });
+    const pool = document.createElement('canvas');
+    pool.width = pool.height = 128;
+    const poolContext = pool.getContext('2d');
+    const falloff = poolContext.createRadialGradient(64, 64, 0, 64, 64, 64);
+    [[0, 1], [0.18, 0.72], [0.42, 0.3], [0.7, 0.08], [1, 0]].forEach(([stop, value]) => falloff.addColorStop(stop, `rgba(255, 255, 255, ${value})`));
+    poolContext.fillStyle = falloff;
+    poolContext.fillRect(0, 0, 128, 128);
+    lampPools = new THREE.InstancedMesh(new THREE.CircleGeometry(8.5, 28).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#ffb65c', map: new THREE.CanvasTexture(pool), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -12 }), lampPositions.length);
+    lampPositions.forEach(([x, z], index) => { matrix.makeTranslation(x, GROUND_LEVEL + 0.05, z); lampPools.setMatrixAt(index, matrix); });
+    lampPools.raycast = () => {};
+    lampPools.visible = false;
+    lampPools.userData.noChunk = true;
+    // Soft glow around each lamp head
+    const haloPositions = [];
+    lampPositions.forEach(([x, z]) => haloPositions.push(x, GROUND_LEVEL + 5.1, z));
+    lampHalos = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(haloPositions, 3)), new THREE.PointsMaterial({ color: '#ffc874', map: lampPools.material.map, size: 5, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
     lampHalos.raycast = () => {};
+    lampHalos.userData.alwaysVisible = true;
+    scene.add(lampPools);
     scene.add(posts, streetLampHeads, banners, lampHalos);
   }
 
@@ -1407,9 +1424,20 @@ const City = (() => {
       new THREE.ShaderMaterial({
         side: THREE.BackSide,
         depthWrite: false,
-        uniforms: { topColor: { value: new THREE.Color('#3d8bfd') }, bottomColor: { value: new THREE.Color('#dff1ff') } },
+        uniforms: { topColor: { value: new THREE.Color('#3d8bfd') }, bottomColor: { value: new THREE.Color('#dff1ff') }, sunDirection: { value: new THREE.Vector3(0, 1, 0) }, sunColor: { value: new THREE.Color('#fff1d6') }, sunPower: { value: 1 } },
         vertexShader: 'varying vec3 vWorld; void main() { vWorld = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-        fragmentShader: 'uniform vec3 topColor; uniform vec3 bottomColor; varying vec3 vWorld; void main() { float h = normalize(vWorld - cameraPosition).y; gl_FragColor = vec4(mix(bottomColor, topColor, pow(max(h, 0.0), 0.55)), 1.0); }'
+        fragmentShader: `uniform vec3 topColor; uniform vec3 bottomColor; uniform vec3 sunDirection; uniform vec3 sunColor; uniform float sunPower; varying vec3 vWorld;
+          float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+          void main() {
+            vec3 d = normalize(vWorld - cameraPosition);
+            // Deep blue overhead, milky haze towards the horizon
+            vec3 color = mix(bottomColor, topColor, pow(max(d.y, 0.0), 0.42));
+            // The sun: a small bright disc inside a wide warm glow
+            float s = max(dot(d, sunDirection), 0.0);
+            color += sunColor * sunPower * (pow(s, 6.0) * 0.12 + pow(s, 60.0) * 0.22 + smoothstep(0.9993, 0.9997, s));
+            // A pinch of noise hides the color bands of smooth gradients
+            gl_FragColor = vec4(color + (hash(gl_FragCoord.xy) - 0.5) / 255.0, 1.0);
+          }`
       })
     );
     scene.add(sky);
@@ -1420,9 +1448,10 @@ const City = (() => {
     sun = new THREE.DirectionalLight('#fff4e0', 0.95);
     sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048);
-    Object.assign(sun.shadow.camera, { left: -90, right: 90, top: 90, bottom: -90, near: 1, far: 400 });
+    Object.assign(sun.shadow.camera, { left: -75, right: 75, top: 75, bottom: -75, near: 1, far: 420 });
     sun.shadow.bias = -0.0004;
-    sun.shadow.normalBias = 0.06;
+    sun.shadow.normalBias = 0.05;
+    sun.shadow.radius = 1.6;
     scene.add(sun, sun.target);
     lastSunAnchor = new THREE.Vector3(Infinity, 0, Infinity);
 
@@ -1462,8 +1491,8 @@ const City = (() => {
   // Minecraft-style ticks: 0 = sunrise (06:00), 6000 = noon, 12000 = sunset, 18000 = midnight
   const skyKeys = [
     { tick: 0, top: '#5b7fcf', bottom: '#ffb38a', light: 0.55 },
-    { tick: 2000, top: '#3d8bfd', bottom: '#dff1ff', light: 1 },
-    { tick: 10000, top: '#3d8bfd', bottom: '#dff1ff', light: 1 },
+    { tick: 2000, top: '#2f74d0', bottom: '#cfe3f2', light: 1 },
+    { tick: 10000, top: '#2f74d0', bottom: '#cfe3f2', light: 1 },
     { tick: 12000, top: '#4b4a8f', bottom: '#ff8c5a', light: 0.5 },
     { tick: 13500, top: '#0b1430', bottom: '#2a2160', light: 0.14 },
     { tick: 22500, top: '#0b1430', bottom: '#2a2160', light: 0.14 },
@@ -1525,13 +1554,24 @@ const City = (() => {
     cloudLayer.material.color.set(weather === 'clear' ? '#ffffff' : '#aab4c0');
 
     const daylight = colors.light * stormFactor;
-    hemisphere.intensity = 0.15 + daylight * 0.5;
+    // Most of the ambient light is the sky itself (graphics.js); this is only a
+    // small fill so that nothing goes completely black
+    hemisphere.intensity = 0.1 + daylight * 0.12;
+    scene.userData.daylight = daylight;
     hemisphere.color.copy(colors.bottom).lerp(new THREE.Color('#ffffff'), 0.5);
     const sunAngle = ((ticks % 24000) / 24000) * Math.PI * 2;
     const isDay = (ticks % 24000) < 12500 || (ticks % 24000) > 23500;
-    sun.intensity = isDay ? daylight * 0.85 : 0.12;
-    sun.color.set(isDay ? '#fff4e0' : '#9db4ff');
-    const lightDirection = new THREE.Vector3(Math.cos(sunAngle) * 120, Math.abs(Math.sin(sunAngle)) * 160 + 30, 60);
+    // Warm and low at dawn and dusk, white at noon, cold and faint from the moon.
+    // Never straight overhead: slanted light is what draws the shadows.
+    const height = Math.abs(Math.sin(sunAngle));
+    sun.intensity = isDay ? daylight * 2.45 : 0.5;
+    if (isDay) sun.color.set('#ff9a52').lerp(new THREE.Color('#fff0d8'), Math.min(1, height * 1.7)); else sun.color.set('#8fa8ff');
+    const lightDirection = new THREE.Vector3(Math.cos(sunAngle) * 140, height * 115 + 24, 82);
+    const skyUniforms = sky.material.uniforms;
+    skyUniforms.sunDirection.value.copy(lightDirection).normalize();
+    skyUniforms.sunColor.value.copy(sun.color);
+    skyUniforms.sunPower.value = isDay ? daylight : 0;
+    Graphics.update({ top: colors.top, bottom: colors.bottom, light: isDay ? daylight : 0, night: 1 - Math.min(1, colors.light / 0.5), sunDirection: lightDirection, sunColor: sun.color, indoors: camera.position.y < -20 });
     // The sun follows the player in 10 m steps, so its shadow map only needs
     // redrawing when that step changes (or every few frames for moving things)
     const anchorX = Math.round(focus.x / 10) * 10;
@@ -1549,7 +1589,8 @@ const City = (() => {
     stars.position.copy(camera.position);
     nightWindowMaterials.forEach((windowMaterial) => { windowMaterial.emissive.setScalar(night * 0.9); });
     if (streetLampHeads) streetLampHeads.material.emissiveIntensity = 0.2 + night * 2.2;
-    if (lampHalos) lampHalos.material.opacity = night * 0.22;
+    if (lampHalos) { lampHalos.visible = night > 0.05; lampHalos.material.opacity = night * 0.75; }
+    if (lampPools) { lampPools.visible = night > 0.05; lampPools.material.opacity = night * 0.5; }
     glowStones.forEach((stone) => { stone.material.emissiveIntensity = 0.3 + night * 2.4; });
 
     rain.visible = weather === 'rain' || weather === 'thunder';

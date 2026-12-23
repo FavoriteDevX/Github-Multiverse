@@ -147,7 +147,7 @@ const Quality = (() => {
     scene.traverse((node) => { if (node.isDirectionalLight && node.userData.shadowCapable !== false) { if (node.userData.shadowCapable === undefined) node.userData.shadowCapable = node.castShadow; if (node.userData.shadowCapable) node.castShadow = current >= 2;
       // Smaller shadow map on medium: a quarter of the pixels to render every frame
       if (node.userData.shadowCapable) {
-        const size = current >= 3 ? 2048 : 1024;
+        const size = 2048; // redrawn every third frame, so medium can afford sharp shadows
         if (node.shadow.mapSize.x !== size) { node.shadow.mapSize.set(size, size); if (node.shadow.map) { node.shadow.map.dispose(); node.shadow.map = null; } }
       } } });
   }
@@ -285,7 +285,7 @@ const TreeLOD = (() => {
   }
   function farMaterial(material, kind) {
     const variant = kind === 'pine' ? 'pine' : (material.userData.variant || 'green');
-    if (!farMaterials[variant]) farMaterials[variant] = new THREE.MeshLambertMaterial({ color: variant === 'pine' ? '#4d6b45' : FAR_COLORS[variant] || FAR_COLORS.green, flatShading: true });
+    if (!farMaterials[variant]) farMaterials[variant] = new THREE.MeshStandardMaterial({ roughness: 0.95, color: variant === 'pine' ? '#4d6b45' : FAR_COLORS[variant] || FAR_COLORS.green, flatShading: true });
     return farMaterials[variant];
   }
   function prepare() {
@@ -357,9 +357,11 @@ const TreeLOD = (() => {
     for (const chunk of chunks) {
       const distance = chunk.center.distanceTo(camera.position) - chunk.radius;
       testSphere.set(chunk.center, chunk.radius + 6);
-      const inView = distance < far && frustum.intersectsSphere(testSphere);
+      // Chunks around the player stay on even off screen: their shadows show
+      const inView = distance < far && (distance < 30 || frustum.intersectsSphere(testSphere));
       if (chunk.far === chunk.near) { chunk.near.visible = inView; continue; }
       chunk.near.visible = inView && distance < near;
+      chunk.near.castShadow = distance < 55 && Quality.level() >= 2;
       chunk.far.visible = inView && distance >= near;
     }
   }
@@ -381,10 +383,6 @@ function initEngine() {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.shadowMap.autoUpdate = false;
-  // Filmic tone mapping + an image-based environment give every material soft,
-  // realistic reflections (glass, metal, polished floors) instead of flat colors
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.72;
   document.body.prepend(renderer.domElement);
   VideoScreens.init(document.body);
 
@@ -401,8 +399,8 @@ function initEngine() {
   controls.addEventListener('change', () => { pointerDirty = true; });
 
   City.init(scene);
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+  // Color management, tone mapping and the ambient light of each hour (graphics.js)
+  Graphics.init({ renderer, scene });
   localCursor = createCursorRecord('Dev_....', '#c7ceea', true);
   bindInputEvents();
   animate();
