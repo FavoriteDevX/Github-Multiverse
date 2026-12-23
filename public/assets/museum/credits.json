@@ -1,0 +1,394 @@
+{
+ "lo": {
+  "file": "lo.jpg",
+  "title": "First-arpanet-imp-log",
+  "author": "Charles S. Kline",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "https://commons.wikimedia.org/wiki/File:First-arpanet-imp-log.jpg"
+ },
+ "arpanet": {
+  "file": "arpanet.jpg",
+  "title": "1969 ARPANET BBN IMP",
+  "author": "ARPANET IMP",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "https://commons.wikimedia.org/wiki/File:1969_ARPANET_BBN_IMP.jpg"
+ },
+ "unix": {
+  "file": "unix.jpg",
+  "title": "PDP-11-70",
+  "author": "Kozan",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "https://commons.wikimedia.org/wiki/File:PDP-11-70.JPG"
+ },
+ "email": {
+  "file": "email.jpg",
+  "title": "DEC VT100 terminal",
+  "author": "Jason Scott",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:DEC_VT100_terminal.jpg"
+ },
+ "clang": {
+  "file": "clang.jpg",
+  "title": "Hello World Brian Kernighan 1978",
+  "author": "Brian Kernighan",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Hello_World_Brian_Kernighan_1978.jpg"
+ },
+ "macos": {
+  "file": "macos.jpg",
+  "title": "Computer macintosh 128k, 1984 (all about Apple onlus)",
+  "author": "Sailko",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Computer_macintosh_128k,_1984_(all_about_Apple_onlus).jpg"
+ },
+ "symbolics": {
+  "file": "symbolics.jpg",
+  "title": "3600-front",
+  "author": "Retro-Computing Society of Rhode Island",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:3600-front.jpg"
+ },
+ "irc": {
+  "file": "irc.jpg",
+  "title": "Irssi 1.2.3 screenshot",
+  "author": "Software: Irssi developers Screenshot: VulcanSphere",
+  "license": "GPL",
+  "licenseUrl": "http://www.gnu.org/licenses/gpl.html",
+  "source": "https://commons.wikimedia.org/wiki/File:Irssi_1.2.3_screenshot.png"
+ },
+ "firstsite": {
+  "file": "firstsite.jpg",
+  "title": "NeXTcube first webserver",
+  "author": "Geni",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:NeXTcube_first_webserver.JPG"
+ },
+ "linux": {
+  "file": "linux.jpg",
+  "title": "Linux 0 12",
+  "author": "Shermozle (talk)",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Linux_0_12.jpg"
+ },
+ "coffeepot": {
+  "file": "coffeepot.jpg",
+  "title": "Trojan Room coffee pot xcoffee",
+  "author": "Quentin Stafford-Fraser",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Trojan_Room_coffee_pot_xcoffee.png"
+ },
+ "mosaic": {
+  "file": "mosaic.jpg",
+  "title": "NCSA Mosaic Browser Screenshot",
+  "author": "Charles Severance",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:NCSA_Mosaic_Browser_Screenshot.png"
+ },
+ "yahoo": {
+  "file": "yahoo.jpg",
+  "title": "Yahoo screenshot 1994",
+  "author": "Yahoo!",
+  "license": "Public domain, cropped",
+  "licenseUrl": null,
+  "source": "https://commons.wikimedia.org/wiki/File:Yahoo_screenshot_1994.png"
+ },
+ "modem": {
+  "file": "modem.jpg",
+  "title": "Hayes 300 Baud Smartmodem 02",
+  "author": "Michael Pereckas from Milwaukee, WI, USA",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Hayes_300_Baud_Smartmodem_02.jpg"
+ },
+ "netscape": {
+  "file": "netscape.jpg",
+  "title": "Netscape Navigator 1.1 for Macintosh Install Disk",
+  "author": "Kevin van Haaren",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Netscape_Navigator_1.1_for_Macintosh_Install_Disk.jpg"
+ },
+ "win95": {
+  "file": "win95.jpg",
+  "title": "Microsoft Windows 95 Version 4.00.1111 command.com MS-DOS Prompt 492x259",
+  "author": "Ghettoblaster",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "https://commons.wikimedia.org/wiki/File:Microsoft_Windows_95_Version_4.00.1111_command.com_MS-DOS_Prompt_492x259.png"
+ },
+ "javascript": {
+  "file": "javascript.jpg",
+  "title": "JavaScript code",
+  "author": "Lionel Rowe",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:JavaScript_code.png"
+ },
+ "amazon": {
+  "file": "amazon.jpg",
+  "title": "Amazon's founding site in Bellevue, Washington - exterior",
+  "author": "SounderBruce",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Amazon%27s_founding_site_in_Bellevue,_Washington_-_exterior.jpg"
+ },
+ "ebay": {
+  "file": "ebay.jpg",
+  "title": "EBayTorontoOffice",
+  "author": "Raysonho @ Open Grid Scheduler / Grid Engine",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:EBayTorontoOffice.JPG"
+ },
+ "google98": {
+  "file": "google98.jpg",
+  "title": "The first Google computer at Stanford",
+  "author": "Christian Heilmann",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:The_first_Google_computer_at_Stanford.jpg"
+ },
+ "y2k": {
+  "file": "y2k.jpg",
+  "title": "Bug de l'an 2000",
+  "author": "Bug de l'an 2000",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bug_de_l%27an_2000.jpg"
+ },
+ "dotcomcrash": {
+  "file": "dotcomcrash.jpg",
+  "title": "Pets.com Sock Puppet (12935451763)",
+  "author": "Atomic Taco from Seattle, WA, USA",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pets.com_Sock_Puppet_(12935451763).jpg"
+ },
+ "flash": {
+  "file": "flash.jpg",
+  "title": "QWOP screenshot",
+  "author": "Bennett Foddy",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:QWOP_screenshot.jpg"
+ },
+ "wikipedia": {
+  "file": "wikipedia.jpg",
+  "title": "English Wikipedia HomePage 2001-12-20",
+  "author": "Wikipedia users; resurrected by Meow",
+  "license": "CC BY-SA 4.0, cropped",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:English_Wikipedia_HomePage_2001-12-20.png"
+ },
+ "git": {
+  "file": "git.jpg",
+  "title": "GNOME gitg",
+  "author": "The GNOME Project",
+  "license": "GPL",
+  "licenseUrl": "http://www.gnu.org/licenses/gpl.html",
+  "source": "https://commons.wikimedia.org/wiki/File:GNOME_gitg.png"
+ },
+ "youtube05": {
+  "file": "youtube05.jpg",
+  "title": "901 Cherry Avenue",
+  "author": "Coolcaesar",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:901_Cherry_Avenue.jpg"
+ },
+ "tweet": {
+  "file": "tweet.jpg",
+  "title": "Twttr sketch-Dorsey-2006",
+  "author": "Jack Dorsey",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Twttr_sketch-Dorsey-2006.jpg"
+ },
+ "iphone": {
+  "file": "iphone.jpg",
+  "title": "First iPhone Macworld 2007 DSCF1286.agr",
+  "author": "ArnoldReinhold",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:First_iPhone_Macworld_2007_DSCF1286.agr.jpg"
+ },
+ "rickroll": {
+  "file": "rickroll.jpg",
+  "title": "ROFLcon rickroll",
+  "author": "Tim Pierce",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:ROFLcon_rickroll.jpg"
+ },
+ "github": {
+  "file": "github.jpg",
+  "title": "Github Docs repository screenshot",
+  "author": "Contributors of github/docs",
+  "license": "CC BY 4.0, cropped",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Github_Docs_repository_screenshot.png"
+ },
+ "stackoverflow": {
+  "file": "stackoverflow.jpg",
+  "title": "Stackoverflow.com questions",
+  "author": "Iamstillqw3rty",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Stackoverflow.com_questions.png"
+ },
+ "chrome": {
+  "file": "chrome.jpg",
+  "title": "File-Chromium-Linux-Alpha",
+  "author": "Rugby471.Program © 2006-2009 The Chromium Authors.",
+  "license": "BSD",
+  "licenseUrl": "http://opensource.org/licenses/bsd-license.php",
+  "source": "https://commons.wikimedia.org/wiki/File:File-Chromium-Linux-Alpha.png"
+ },
+ "genesis": {
+  "file": "genesis.jpg",
+  "title": "Bitcoin-core-v0.10.0",
+  "author": "Bitcoin Developers",
+  "license": "MIT",
+  "licenseUrl": "http://opensource.org/licenses/mit-license.php",
+  "source": "https://commons.wikimedia.org/wiki/File:Bitcoin-core-v0.10.0.png"
+ },
+ "instagram": {
+  "file": "instagram.jpg",
+  "title": "Instagram Filters 2011",
+  "author": "Jzollman Jessica Zollman",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Instagram_Filters_2011.jpg"
+ },
+ "gangnam": {
+  "file": "gangnam.jpg",
+  "title": "Gangnam Style PSY 17logo (8037750783)",
+  "author": "Korea.net / Korean Culture and Information Service (Jeon Han)",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gangnam_Style_PSY_17logo_(8037750783).jpg"
+ },
+ "react": {
+  "file": "react.jpg",
+  "title": "VirtualDOM with respect to realDOM",
+  "author": "Moderateasneeded",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:VirtualDOM_with_respect_to_realDOM.png"
+ },
+ "icebucket": {
+  "file": "icebucket.jpg",
+  "title": "Doing the ALS Ice Bucket Challenge (14927191426)",
+  "author": "slgckgc",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Doing_the_ALS_Ice_Bucket_Challenge_(14927191426).jpg"
+ },
+ "vscode": {
+  "file": "vscode.jpg",
+  "title": "VS Code (Insiders)",
+  "author": "Microsoft",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "https://commons.wikimedia.org/wiki/File:VS_Code_(Insiders).png"
+ },
+ "pokemongo": {
+  "file": "pokemongo.jpg",
+  "title": "Pokemon go fest",
+  "author": "Jim Trottier",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pokemon_go_fest.jpg"
+ },
+ "fortnite": {
+  "file": "fortnite.jpg",
+  "title": "Fortnite at E3 2018 (42781993231)",
+  "author": "Sergey Galyonkin from Raleigh, USA",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Fortnite_at_E3_2018_(42781993231).jpg"
+ },
+ "amongus": {
+  "file": "amongus.jpg",
+  "title": "Pyrkon 2022 - Among Us cosplay (cropped)",
+  "author": "Tomasz Molina",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pyrkon_2022_-_Among_Us_cosplay_(cropped).jpg"
+ },
+ "wordle": {
+  "file": "wordle.jpg",
+  "title": "Wordle Emoji Screenshot",
+  "author": "Levi OP",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "https://commons.wikimedia.org/wiki/File:Wordle_Emoji_Screenshot.png"
+ },
+ "chatgpt": {
+  "file": "chatgpt.jpg",
+  "title": "ChatGPT essay draft",
+  "author": "ChatGPT",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "https://commons.wikimedia.org/wiki/File:ChatGPT_essay_draft.png"
+ },
+ "win1": {
+  "file": "win1.jpg",
+  "title": "Bill Gates with Tandy 2000 running Windows 1.0 (1984)",
+  "author": "Tandy Corporation",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "https://commons.wikimedia.org/wiki/File:Bill_Gates_with_Tandy_2000_running_Windows_1.0_(1984).jpg"
+ },
+ "aol": {
+  "file": "aol.jpg",
+  "title": "AOL promotional CDs in Canada",
+  "author": "Jeran Renz (talk)",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:AOL_promotional_CDs_in_Canada.jpg"
+ },
+ "winamp": {
+  "file": "winamp.jpg",
+  "title": "Webamp screenshot",
+  "author": "HenrySmalls17",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Webamp_screenshot.png"
+ },
+ "apple97": {
+  "file": "apple97.jpg",
+  "title": "Imac G3 5 flavors side lineup",
+  "author": "Stephen Hackett",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Imac_G3_5_flavors_side_lineup.jpg"
+ },
+ "macos9": {
+  "file": "macos9.jpg",
+  "title": "MacOS9",
+  "author": "Apple Inc.",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "https://commons.wikimedia.org/wiki/File:MacOS9.png"
+ },
+ "bsod": {
+  "file": "bsod.jpg",
+  "title": "Windows 9X BSOD",
+  "author": "The original uploader was Akhristov at English Wikipedia.",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "https://commons.wikimedia.org/wiki/File:Windows_9X_BSOD.png"
+ }
+}

@@ -1,0 +1,55 @@
+# Museum photos
+
+Photographs and screenshots shown in the Hall of Internet & Software History, from Wikimedia Commons. Each keeps its own license; `credits.json` is what the game reads to print the credit under every picture and in its description.
+
+| Exhibit | Title | Author | License | Source |
+|---|---|---|---|---|
+| lo | First-arpanet-imp-log | Charles S. Kline | [Public domain](https://commons.wikimedia.org/wiki/File:First-arpanet-imp-log.jpg) | [Commons](https://commons.wikimedia.org/wiki/File:First-arpanet-imp-log.jpg) |
+| arpanet | 1969 ARPANET BBN IMP | ARPANET IMP | [Public domain](https://commons.wikimedia.org/wiki/File:1969_ARPANET_BBN_IMP.jpg) | [Commons](https://commons.wikimedia.org/wiki/File:1969_ARPANET_BBN_IMP.jpg) |
+| unix | PDP-11-70 | Kozan | [Public domain](https://commons.wikimedia.org/wiki/File:PDP-11-70.JPG) | [Commons](https://commons.wikimedia.org/wiki/File:PDP-11-70.JPG) |
+| email | DEC VT100 terminal | Jason Scott | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | [Commons](https://commons.wikimedia.org/wiki/File:DEC_VT100_terminal.jpg) |
+| clang | Hello World Brian Kernighan 1978 | Brian Kernighan | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:Hello_World_Brian_Kernighan_1978.jpg) |
+| macos | Computer macintosh 128k, 1984 (all about Apple onlus) | Sailko | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:Computer_macintosh_128k,_1984_(all_about_Apple_onlus).jpg) |
+| symbolics | 3600-front | Retro-Computing Society of Rhode Island | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:3600-front.jpg) |
+| irc | Irssi 1.2.3 screenshot | Software: Irssi developers Screenshot: VulcanSphere | [GPL](http://www.gnu.org/licenses/gpl.html) | [Commons](https://commons.wikimedia.org/wiki/File:Irssi_1.2.3_screenshot.png) |
+| firstsite | NeXTcube first webserver | Geni | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:NeXTcube_first_webserver.JPG) |
+| linux | Linux 0 12 | Shermozle (talk) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:Linux_0_12.jpg) |
+| coffeepot | Trojan Room coffee pot xcoffee | Quentin Stafford-Fraser | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Trojan_Room_coffee_pot_xcoffee.png) |
+| mosaic | NCSA Mosaic Browser Screenshot | Charles Severance | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Commons](https://commons.wikimedia.org/wiki/File:NCSA_Mosaic_Browser_Screenshot.png) |
+| yahoo | Yahoo screenshot 1994 | Yahoo! | [Public domain, cropped](https://commons.wikimedia.org/wiki/File:Yahoo_screenshot_1994.png) | [Commons](https://commons.wikimedia.org/wiki/File:Yahoo_screenshot_1994.png) |
+| modem | Hayes 300 Baud Smartmodem 02 | Michael Pereckas from Milwaukee, WI, USA | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | [Commons](https://commons.wikimedia.org/wiki/File:Hayes_300_Baud_Smartmodem_02.jpg) |
+| netscape | Netscape Navigator 1.1 for Macintosh Install Disk | Kevin van Haaren | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Netscape_Navigator_1.1_for_Macintosh_Install_Disk.jpg) |
+| win95 | Microsoft Windows 95 Version 4.00.1111 command.com MS-DOS Prompt 492x259 | Ghettoblaster | [Public domain](https://commons.wikimedia.org/wiki/File:Microsoft_Windows_95_Version_4.00.1111_command.com_MS-DOS_Prompt_492x259.png) | [Commons](https://commons.wikimedia.org/wiki/File:Microsoft_Windows_95_Version_4.00.1111_command.com_MS-DOS_Prompt_492x259.png) |
+| javascript | JavaScript code | Lionel Rowe | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Commons](https://commons.wikimedia.org/wiki/File:JavaScript_code.png) |
+| amazon | Amazon's founding site in Bellevue, Washington - exterior | SounderBruce | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Amazon%27s_founding_site_in_Bellevue,_Washington_-_exterior.jpg) |
+| ebay | EBayTorontoOffice | Raysonho @ Open Grid Scheduler / Grid Engine | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Commons](https://commons.wikimedia.org/wiki/File:EBayTorontoOffice.JPG) |
+| google98 | The first Google computer at Stanford | Christian Heilmann | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | [Commons](https://commons.wikimedia.org/wiki/File:The_first_Google_computer_at_Stanford.jpg) |
+| y2k | Bug de l'an 2000 | Bug de l'an 2000 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:Bug_de_l%27an_2000.jpg) |
+| dotcomcrash | Pets.com Sock Puppet (12935451763) | Atomic Taco from Seattle, WA, USA | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | [Commons](https://commons.wikimedia.org/wiki/File:Pets.com_Sock_Puppet_(12935451763).jpg) |
+| flash | QWOP screenshot | Bennett Foddy | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Commons](https://commons.wikimedia.org/wiki/File:QWOP_screenshot.jpg) |
+| wikipedia | English Wikipedia HomePage 2001-12-20 | Wikipedia users; resurrected by Meow | [CC BY-SA 4.0, cropped](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:English_Wikipedia_HomePage_2001-12-20.png) |
+| git | GNOME gitg | The GNOME Project | [GPL](http://www.gnu.org/licenses/gpl.html) | [Commons](https://commons.wikimedia.org/wiki/File:GNOME_gitg.png) |
+| youtube05 | 901 Cherry Avenue | Coolcaesar | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:901_Cherry_Avenue.jpg) |
+| tweet | Twttr sketch-Dorsey-2006 | Jack Dorsey | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | [Commons](https://commons.wikimedia.org/wiki/File:Twttr_sketch-Dorsey-2006.jpg) |
+| iphone | First iPhone Macworld 2007 DSCF1286.agr | ArnoldReinhold | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:First_iPhone_Macworld_2007_DSCF1286.agr.jpg) |
+| rickroll | ROFLcon rickroll | Tim Pierce | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:ROFLcon_rickroll.jpg) |
+| github | Github Docs repository screenshot | Contributors of github/docs | [CC BY 4.0, cropped](https://creativecommons.org/licenses/by/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Github_Docs_repository_screenshot.png) |
+| stackoverflow | Stackoverflow.com questions | Iamstillqw3rty | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Stackoverflow.com_questions.png) |
+| chrome | File-Chromium-Linux-Alpha | Rugby471.Program © 2006-2009 The Chromium Authors. | [BSD](http://opensource.org/licenses/bsd-license.php) | [Commons](https://commons.wikimedia.org/wiki/File:File-Chromium-Linux-Alpha.png) |
+| genesis | Bitcoin-core-v0.10.0 | Bitcoin Developers | [MIT](http://opensource.org/licenses/mit-license.php) | [Commons](https://commons.wikimedia.org/wiki/File:Bitcoin-core-v0.10.0.png) |
+| instagram | Instagram Filters 2011 | Jzollman Jessica Zollman | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:Instagram_Filters_2011.jpg) |
+| gangnam | Gangnam Style PSY 17logo (8037750783) | Korea.net / Korean Culture and Information Service (Jeon Han) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | [Commons](https://commons.wikimedia.org/wiki/File:Gangnam_Style_PSY_17logo_(8037750783).jpg) |
+| react | VirtualDOM with respect to realDOM | Moderateasneeded | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:VirtualDOM_with_respect_to_realDOM.png) |
+| icebucket | Doing the ALS Ice Bucket Challenge (14927191426) | slgckgc | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | [Commons](https://commons.wikimedia.org/wiki/File:Doing_the_ALS_Ice_Bucket_Challenge_(14927191426).jpg) |
+| vscode | VS Code (Insiders) | Microsoft | [Public domain](https://commons.wikimedia.org/wiki/File:VS_Code_(Insiders).png) | [Commons](https://commons.wikimedia.org/wiki/File:VS_Code_(Insiders).png) |
+| pokemongo | Pokemon go fest | Jim Trottier | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | [Commons](https://commons.wikimedia.org/wiki/File:Pokemon_go_fest.jpg) |
+| fortnite | Fortnite at E3 2018 (42781993231) | Sergey Galyonkin from Raleigh, USA | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | [Commons](https://commons.wikimedia.org/wiki/File:Fortnite_at_E3_2018_(42781993231).jpg) |
+| amongus | Pyrkon 2022 - Among Us cosplay (cropped) | Tomasz Molina | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Pyrkon_2022_-_Among_Us_cosplay_(cropped).jpg) |
+| wordle | Wordle Emoji Screenshot | Levi OP | [Public domain](https://commons.wikimedia.org/wiki/File:Wordle_Emoji_Screenshot.png) | [Commons](https://commons.wikimedia.org/wiki/File:Wordle_Emoji_Screenshot.png) |
+| chatgpt | ChatGPT essay draft | ChatGPT | [Public domain](https://commons.wikimedia.org/wiki/File:ChatGPT_essay_draft.png) | [Commons](https://commons.wikimedia.org/wiki/File:ChatGPT_essay_draft.png) |
+| win1 | Bill Gates with Tandy 2000 running Windows 1.0 (1984) | Tandy Corporation | [Public domain](https://commons.wikimedia.org/wiki/File:Bill_Gates_with_Tandy_2000_running_Windows_1.0_(1984).jpg) | [Commons](https://commons.wikimedia.org/wiki/File:Bill_Gates_with_Tandy_2000_running_Windows_1.0_(1984).jpg) |
+| aol | AOL promotional CDs in Canada | Jeran Renz (talk) | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Commons](https://commons.wikimedia.org/wiki/File:AOL_promotional_CDs_in_Canada.jpg) |
+| winamp | Webamp screenshot | HenrySmalls17 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Webamp_screenshot.png) |
+| apple97 | Imac G3 5 flavors side lineup | Stephen Hackett | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Imac_G3_5_flavors_side_lineup.jpg) |
+| macos9 | MacOS9 | Apple Inc. | [Public domain](https://commons.wikimedia.org/wiki/File:MacOS9.png) | [Commons](https://commons.wikimedia.org/wiki/File:MacOS9.png) |
+| bsod | Windows 9X BSOD | The original uploader was Akhristov at English Wikipedia. | [Public domain](https://commons.wikimedia.org/wiki/File:Windows_9X_BSOD.png) | [Commons](https://commons.wikimedia.org/wiki/File:Windows_9X_BSOD.png) |
